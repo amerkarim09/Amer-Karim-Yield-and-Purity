@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Yield and Purity</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+.note{background:#f0f7fb;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:.9rem}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Yield and Purity</h1>
+  <p>الناتج النظري والنسبة المئوية للناتج، ونقاوة العينة من المعايرة، والاقتصاد الذري</p>
+</header>
+<main>
+<section>
+  <h2>1) الناتج النظري والنسبة المئوية</h2>
+  <div class="grid">
+    <div><label for="mo">مولات المادة المحددة</label><input id="mo" value="0.0025"></div>
+    <div><label for="ra">نسبة المولات (ناتج : متفاعل)</label><input id="ra" value="1"></div>
+    <div><label for="mm">الكتلة المولية للناتج (g/mol)</label><input id="mm" value="40"></div>
+    <div><label for="ac">الكتلة اللي اتجمعت فعلاً (g)</label><input id="ac" value="0.085"></div>
+  </div>
+  <p class="hint">الناتج النظري = المولات × نسبة المولات × الكتلة المولية، والنسبة = الفعلي ÷ النظري × 100.</p>
+  <p style="margin-top:12px"><button onclick="runYield()">احسب</button></p>
+  <div id="yout"></div>
+</section>
+
+<section>
+  <h2>2) نقاوة عينة من معايرة</h2>
+  <div class="grid">
+    <div><label for="cc">تركيز المحلول القياسي (mol/dm³)</label><input id="cc" value="0.1"></div>
+    <div><label for="vv">الحجم المستهلك (cm³)</label><input id="vv" value="25"></div>
+    <div><label for="mw">الكتلة المولية للمادة (g/mol)</label><input id="mw" value="40"></div>
+    <div><label for="ms">كتلة العينة (g)</label><input id="ms" value="0.11"></div>
+  </div>
+  <p class="hint">المولات = التركيز × الحجم ÷ 1000، والكتلة النقية = المولات × الكتلة المولية، والنقاوة = النقية ÷ العينة × 100.</p>
+  <p style="margin-top:12px"><button onclick="runPurity()">احسب</button></p>
+  <div id="pout"></div>
+</section>
+
+<section>
+  <h2>3) النقاوة والناتج من نسبة معروفة</h2>
+  <div class="grid">
+    <div><label for="s2">كتلة العينة (g)</label><input id="s2" value="10"></div>
+    <div><label for="p2">النسبة (%)</label><input id="p2" value="98"></div>
+    <div><label for="th2">الناتج النظري (g)</label><input id="th2" value="18"></div>
+  </div>
+  <p class="hint">الكتلة النقية = العينة × النسبة ÷ 100، والفعلي = النظري × النسبة ÷ 100.</p>
+  <p style="margin-top:12px"><button onclick="runBack()">احسب</button></p>
+  <div id="bout"></div>
+</section>
+
+<section>
+  <h2>4) الاقتصاد الذري</h2>
+  <div class="grid">
+    <div><label for="pm">الكتلة المولية للناتج المطلوب (g/mol)</label><input id="pm" value="44"></div>
+    <div><label for="rm">مجموع كتل المتفاعلات (g/mol)</label><input id="rm" value="100"></div>
+  </div>
+  <p class="hint">الاقتصاد الذري = كتلة الناتج المطلوب ÷ مجموع كتل المتفاعلات × 100.</p>
+  <p style="margin-top:12px"><button onclick="runEconomy()">احسب</button></p>
+  <div id="eout"></div>
+</section>
+<footer>Amer Karim · الناتج والنقاوة · النسب المئوية بتتكتب بالنسبة للكتلة</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function row(t, v) { return '<tr><th>' + t + '</th><td class="num">' + v + '</td></tr>'; }
+function show(id, rows) { document.getElementById(id).innerHTML = '<table>' + rows.join('') + '</table>'; }
+function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">' + e.message + '</p>'; }
+function num(x, d) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: d === undefined ? 4 : d }); }
+function v(id) { return document.getElementById(id).value; }
+function noteFor(pct) { var n = YieldAndPurity.note(pct); return n ? '<div class="note">' + n + '</div>' : ''; }
+
+function runYield() {
+  try {
+    var th = YieldAndPurity.theoreticalYield(v('mo'), v('ra'), v('mm'));
+    var pct = YieldAndPurity.percentageYield(v('ac'), th);
+    show('yout', [
+      row('الناتج النظري (g)', num(th)),
+      row('النسبة المئوية للناتج (%)', num(pct, 2))
+    ]);
+    document.getElementById('yout').innerHTML += noteFor(pct);
+  } catch (e) { fail('yout', e); }
+}
+
+function runPurity() {
+  try {
+    var r = YieldAndPurity.purityFromTitration(v('cc'), v('vv'), v('mw'), v('ms'));
+    show('pout', [
+      row('المولات', num(r.moles, 6)),
+      row('الكتلة النقية في العينة (g)', num(r.pureMass, 6)),
+      row('النقاوة (%)', num(r.purityPercent, 2))
+    ]);
+    document.getElementById('pout').innerHTML += noteFor(r.purityPercent);
+  } catch (e) { fail('pout', e); }
+}
+
+function runBack() {
+  try {
+    show('bout', [
+      row('الكتلة النقية من العينة (g)', num(YieldAndPurity.massFromPurity(v('s2'), v('p2')))),
+      row('الناتج الفعلي من النظري (g)', num(YieldAndPurity.actualFromYield(v('th2'), v('p2'))))
+    ]);
+  } catch (e) { fail('bout', e); }
+}
+
+function runEconomy() {
+  try {
+    var pct = YieldAndPurity.atomEconomy(v('pm'), v('rm'));
+    show('eout', [row('الاقتصاد الذري (%)', num(pct, 2))]);
+    document.getElementById('eout').innerHTML += noteFor(pct);
+  } catch (e) { fail('eout', e); }
+}
+</script>
+</html>

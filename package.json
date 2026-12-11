@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-yield-and-purity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yield and purity by Amer Karim: theoretical yield, percentage yield, the purity a titration measures and atom economy",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
